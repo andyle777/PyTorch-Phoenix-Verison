@@ -90,6 +90,31 @@ autograd:
         # so there's no reason to parse the backend
         self.assert_success_from_gen_backend_stubs(yaml_str)
 
+    # A bare "autograd:" section parses as None in YAML and should be
+    # treated as an empty autograd op list, like "supported:" and "symint:".
+    def test_valid_empty_autograd(self) -> None:
+        yaml_str = """\
+backend: XLA
+cpp_namespace: torch_xla
+supported:
+- abs
+autograd:"""
+        self.assert_success_from_gen_backend_stubs(yaml_str)
+
+    # autograd is a single item (it should be a list)
+    def test_nonlist_autograd(self) -> None:
+        yaml_str = """\
+backend: XLA
+cpp_namespace: torch_xla
+supported:
+- abs
+autograd: add.Tensor"""
+        output_error = self.get_errors_from_gen_backend_stubs(yaml_str)
+        self.assertExpectedInline(
+            output_error,
+            """expected "autograd" to be a list, but got: add.Tensor""",
+        )
+
     def test_missing_backend(self) -> None:
         yaml_str = """\
 cpp_namespace: torch_xla

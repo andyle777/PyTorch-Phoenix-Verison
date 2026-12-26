@@ -3075,6 +3075,10 @@ class Precompute:
         # The other lines are parsed to get the names of which precomputed elements
         # should replace which kernel arguments.
         add_args = []
+        if not isinstance(src[-1], str):
+            raise AssertionError(
+                f"precomputed item must be a str, got {type(src[-1])}"
+            )
         if " -> " not in src[-1]:
             add_list = src[-1].split(",")
             add_args = [Argument.parse(name.strip()) for name in add_list]

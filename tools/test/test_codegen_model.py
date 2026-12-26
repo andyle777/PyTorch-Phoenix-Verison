@@ -16,6 +16,7 @@ from torchgen.model import (
     CustomClassType,
     DispatchKey,
     NativeFunctionsGroup,
+    Precompute,
     Type,
 )
 
@@ -206,6 +207,36 @@ class TestAnnotation(expecttest.TestCase):
             r"before alias set and after alias set cannot be larger than 1 at the same time",
         ):
             Annotation.parse("a|b -> c|d")
+
+
+class TestPrecompute(expecttest.TestCase):
+    def test_non_string_last_item_raises(self) -> None:
+        with self.assertRaisesRegex(
+            AssertionError, r"precomputed item must be a str"
+        ):
+            Precompute.parse([{"a": 1}])  # type: ignore[list-item]
+
+    def test_non_string_add_item_after_replace_raises(self) -> None:
+        with self.assertRaisesRegex(
+            AssertionError, r"precomputed item must be a str"
+        ):
+            Precompute.parse(["self -> Tensor other", {"a": 1}])  # type: ignore[list-item]
+
+    def test_non_string_scalar_item_raises(self) -> None:
+        with self.assertRaisesRegex(
+            AssertionError, r"precomputed item must be a str"
+        ):
+            Precompute.parse([123])  # type: ignore[list-item]
+
+    def test_valid_replace_parses(self) -> None:
+        p = Precompute.parse(["self -> Tensor other"])
+        self.assertEqual(list(p.replace.keys()), ["self"])
+        self.assertEqual(p.add, [])
+
+    def test_valid_add_only_parses(self) -> None:
+        p = Precompute.parse(["Tensor extra"])
+        self.assertEqual(len(p.add), 1)
+        self.assertEqual(p.replace, {})
 
 
 class TestBaseOperatorName(expecttest.TestCase):
