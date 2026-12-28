@@ -1,3 +1,7 @@
+# PyTorch-Phoenix-Verison
+
+Andy Le's custom fork of [PyTorch](https://github.com/pytorch/pytorch). Upstream authors, trademarks and the [LICENSE](LICENSE) remain unchanged; the upstream README follows. The Phoenix work fixed two torchgen YAML-parsing defects at `6d0cd309`, then imported upstream PR #172539 (structured kernels and out-as-primary wrappers for PrivateUse1) and #196961 (opt-in default arguments for external-backend dispatcher declarations) at `fdb770d1` and `ca551f8c`. These are targeted generator/backend changes, not a separately validated PyTorch distribution or a full GPU matrix pass.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/pytorch/pytorch/raw/main/docs/source/_static/img/pytorch-logo-light.png" />
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/pytorch/pytorch/raw/main/docs/source/_static/img/pytorch-logo-dark.png" />
